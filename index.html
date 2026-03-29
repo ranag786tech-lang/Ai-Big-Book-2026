@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 AI Big Book 2026 — All Companies, Models & Agents</title>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --card: #12121a;
+    --border: #1e1e2e;
+    --accent1: #7c3aed;
+    --accent2: #2563eb;
+    --accent3: #059669;
+    --accent4: #dc2626;
+    --accent5: #d97706;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --gold: #f59e0b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.6;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0a0a0f 0%, #1a0a2e 50%, #0a1628 100%);
+    padding: 60px 40px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at center, rgba(124,58,237,0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, #a78bfa, #60a5fa, #34d399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+  .hero p { color: var(--muted); font-size: 1.1rem; }
+  .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    color: white;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin: 8px 4px;
+    letter-spacing: 0.5px;
+  }
+
+  /* NAV */
+  .toc {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin: 30px auto;
+    max-width: 1200px;
+    padding: 24px 32px;
+  }
+  .toc h2 { color: var(--gold); font-size: 1rem; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 2px; }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px;
+  }
+  .toc-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .toc-item:hover { border-color: var(--accent1); color: white; transform: translateX(4px); }
+
+  /* MAIN */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px 60px; }
+
+  /* COMPANY SECTIONS */
+  .company-section {
+    margin-bottom: 60px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .company-header {
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .company-logo {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    flex-shrink: 0;
+  }
+  .company-info h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 4px; }
+  .company-info p { color: var(--muted); font-size: 0.9rem; }
+  .company-body { padding: 0 32px 32px; }
+
+  /* MODEL CARDS */
+  .models-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .model-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .model-card:hover { transform: translateY(-2px); border-color: var(--accent1); }
+  .model-name {
+    font-weight: 800;
+    font-size: 1rem;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .model-type {
+    font-size: 0.7rem;
+    background: rgba(124,58,237,0.2);
+    color: #a78bfa;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .model-desc { color: var(--muted); font-size: 0.82rem; margin-bottom: 14px; }
+
+  /* ABILITIES */
+  .abilities-list { list-style: none; }
+  .abilities-list li {
+    font-size: 0.8rem;
+    padding: 3px 0;
+    color: #94a3b8;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .abilities-list li::before { content: '✦'; color: var(--gold); font-size: 0.6rem; margin-top: 4px; flex-shrink: 0; }
+
+  /* BIG TABLE */
+  .big-table-wrapper {
+    overflow-x: auto;
+    margin: 24px 0;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  thead { background: linear-gradient(135deg, rgba(124,58,237,0.3), rgba(37,99,235,0.3)); }
+  th {
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 700;
+    color: #a78bfa;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  td {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(30,30,46,0.5);
+    vertical-align: top;
+    color: #cbd5e1;
+  }
+  tr:hover td { background: rgba(124,58,237,0.05); }
+  tr:last-child td { border-bottom: none; }
+  .check { color: #34d399; font-weight: bold; }
+  .cross { color: #f87171; }
+  .partial { color: var(--gold); }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin: 24px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* STATS ROW */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .stat-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+  }
+  .stat-val { font-size: 1.3rem; font-weight: 900; color: white; }
+  .stat-lbl { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+
+  /* COLOR THEMES */
+  .openai .company-header { background: linear-gradient(135deg, #065f46, #0a0a0f); }
+  .openai .company-logo { background: rgba(16,185,129,0.2); }
+  .google .company-header { background: linear-gradient(135deg, #1e3a8a, #0a0a0f); }
+  .google .company-logo { background: rgba(59,130,246,0.2); }
+  .anthropic .company-header { background: linear-gradient(135deg, #4c1d95, #0a0a0f); }
+  .anthropic .company-logo { background: rgba(139,92,246,0.2); }
+  .meta .company-header { background: linear-gradient(135deg, #1d4ed8, #0a0a0f); }
+  .meta .company-logo { background: rgba(29,78,216,0.2); }
+  .xai .company-header { background: linear-gradient(135deg, #374151, #0a0a0f); }
+  .xai .company-logo { background: rgba(107,114,128,0.2); }
+  .microsoft .company-header { background: linear-gradient(135deg, #164e63, #0a0a0f); }
+  .microsoft .company-logo { background: rgba(6,182,212,0.2); }
+  .alibaba .company-header { background: linear-gradient(135deg, #7c2d12, #0a0a0f); }
+  .alibaba .company-logo { background: rgba(251,146,60,0.2); }
+  .samsung .company-header { background: linear-gradient(135deg, #1e3a5f, #0a0a0f); }
+  .samsung .company-logo { background: rgba(37,99,235,0.2); }
+  .nvidia .company-header { background: linear-gradient(135deg, #14532d, #0a0a0f); }
+  .nvidia .company-logo { background: rgba(34,197,94,0.2); }
+  .apple .company-header { background: linear-gradient(135deg, #1c1c1e, #0a0a0f); }
+  .apple .company-logo { background: rgba(156,163,175,0.2); }
+
+  .model-type-generative { background: rgba(5,150,105,0.2); color: #34d399; }
+  .model-type-agentic { background: rgba(124,58,237,0.2); color: #a78bfa; }
+  .model-type-multimodal { background: rgba(37,99,235,0.2); color: #60a5fa; }
+  .model-type-coding { background: rgba(217,119,6,0.2); color: #fbbf24; }
+  .model-type-reasoning { background: rgba(220,38,38,0.2); color: #f87171; }
+
+  /* MASTER COMPARISON */
+  .master-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 40px;
+  }
+  .master-section h2 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 40px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 768px) {
+    .company-header { flex-direction: column; align-items: flex-start; }
+    .hero { padding: 40px 20px; }
+    .container { padding: 0 16px 40px; }
+    .company-body { padding: 0 16px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>📚 AI Big Book 2026</h1>
+  <p>Har Badi Company Ka — Models • Agents • Abilities • Skills • Khasusiyat</p>
+  <br>
+  <span class="badge">🤖 Generative AI</span>
+  <span class="badge">⚡ Agentic AI</span>
+  <span class="badge">🧠 Reasoning</span>
+  <span class="badge">🎨 Multimodal</span>
+  <span class="badge">💻 Coding</span>
+  <span class="badge">🔊 Voice</span>
+  <span class="badge">🎬 Video</span>
+  <br><br>
+  <p style="color:#64748b; font-size:0.85rem;">March 2026 • RANA Hamza ke liye banaya gaya 👑</p>
+</div>
+
+<div class="container">
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+  <h2>📋 Table of Contents</h2>
+  <div class="toc-grid">
+    <a href="#openai" class="toc-item">🟢 OpenAI</a>
+    <a href="#google" class="toc-item">🔵 Google DeepMind</a>
+    <a href="#anthropic" class="toc-item">🟣 Anthropic</a>
+    <a href="#meta" class="toc-item">🔵 Meta AI</a>
+    <a href="#xai" class="toc-item">⚫ xAI (Elon Musk)</a>
+    <a href="#microsoft" class="toc-item">🔵 Microsoft</a>
+    <a href="#alibaba" class="toc-item">🟠 Alibaba (Qwen)</a>
+    <a href="#nvidia" class="toc-item">🟢 NVIDIA</a>
+    <a href="#samsung" class="toc-item">🔵 Samsung</a>
+    <a href="#apple" class="toc-item">⚫ Apple</a>
+    <a href="#master" class="toc-item">📊 Master Comparison</a>
+    <a href="#skills" class="toc-item">🧩 All AI Abilities</a>
+  </div>
+</div>
+
+<!-- ===========================
+     1. OPENAI
+     =========================== -->
+<div class="company-section openai" id="openai">
+  <div class="company-header">
+    <div class="company-logo">🟢</div>
+    <div class="company-info">
+      <h2>OpenAI</h2>
+      <p>San Francisco • Founded 2015 • ChatGPT + GPT-5 Family + Codex + DALL-E + Sora</p>
+    </div>
+  </div>
+  <div class="company-body">
+
+    <div class="section-title">📦 Models & Agents</div>
+    <div class="models-grid">
+
+      <div class="model-card">
+        <div class="model-name">GPT-5.4 <span class="model-type model-type-generative">Flagship</span></div>
+        <div class="model-desc">Latest flagship — Standard, Thinking & Pro variants. 1.05M token context. 33% fewer hallucinations.</div>
+        <ul class="abilities-list">
+          <li>1.05 Million token context window</li>
+          <li>Standard + Thinking + Pro variants</li>
+          <li>33% less hallucinations vs GPT-5.2</li>
+          <li>Long-form content generation</li>
+          <li>Complex document analysis</li>
+          <li>Multi-language support (100+)</li>
+          <li>Real-time web search (Tools)</li>
+          <li>Canvas editing environment</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">GPT-5.3 Codex <span class="model-type model-type-coding">Coding Agent</span></div>
+        <div class="model-desc">Cloud-native coding agent. Parallel sandbox execution. Deep GitHub integration.</div>
+        <ul class="abilities-list">
+          <li>Autonomous code writing & debugging</li>
+          <li>Parallel sandboxed execution</li>
+          <li>Automatic PR creation on GitHub</li>
+          <li>Full repository understanding</li>
+          <li>Terminal command execution</li>
+          <li>Test writing & running</li>
+          <li>Multi-file editing</li>
+          <li>SWE-Bench: 74.9% score</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">GPT-5 Mini <span class="model-type model-type-generative">Lightweight</span></div>
+        <div class="model-desc">Cost-efficient model. $0.04/task. Fast responses for everyday tasks.</div>
+        <ul class="abilities-list">
+          <li>Ultra-low cost: $0.04/task</li>
+          <li>Fast response time</li>
+          <li>Customer support automation</li>
+          <li>Simple Q&A & summarization</li>
+          <li>Email & text drafting</li>
+          <li>Basic coding assistance</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">DALL-E 4 <span class="model-type model-type-multimodal">Image Gen</span></div>
+        <div class="model-desc">Advanced image generation with compositional reasoning & logical obedience.</div>
+        <ul class="abilities-list">
+          <li>Photorealistic image generation</li>
+          <li>Compositional scene understanding</li>
+          <li>Text in images (improved)</li>
+          <li>Style transfer & variation</li>
+          <li>Inpainting & outpainting</li>
+          <li>Prompt-faithful rendering</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">Whisper v4 <span class="model-type model-type-multimodal">Audio</span></div>
+        <div class="model-desc">State-of-the-art speech recognition & transcription.</div>
+        <ul class="abilities-list">
+          <li>99+ language transcription</li>
+          <li>Real-time speech-to-text</li>
+          <li>Speaker diarization</li>
+          <li>Noise cancellation</li>
+          <li>Timestamped output</li>
+          <li>API integration ready</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">Deep Research Agent <span class="model-type model-type-agentic">Agentic</span></div>
+        <div class="model-desc">Autonomous multi-step research agent. GAIA benchmark: 47.6% (Level 3).</div>
+        <ul class="abilities-list">
+          <li>Autonomous web research</li>
+          <li>Multi-source synthesis</li>
+          <li>Long-form report generation</li>
+          <li>Fact verification pipeline</li>
+          <li>Citation & sourcing</li>
+          <li>Hours-long autonomous tasks</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="section-title">📊 Key Stats</div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-val">$25B+</div><div class="stat-lbl">Annual Revenue</div></div>
+      <div class="stat-box"><div class="stat-val">1.05M</div><div class="stat-lbl">Max Context Tokens</div></div>
+      <div class="stat-box"><div class="stat-val">74.9%</div><div class="stat-lbl">SWE-Bench Score</div></div>
+      <div class="stat-box"><div class="stat-val">100+</div><div class="stat-lbl">Languages</div></div>
+      <div class="stat-box"><div class="stat-val">200M+</div><div class="stat-lbl">ChatGPT Users</div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===========================
+     2. GOOGLE DEEPMIND
+     =========================== -->
+<div class="company-section google" id="google">
+  <div class="company-header">
+    <div class="company-logo">🔵</div>
+    <div class="company-info">
+      <h2>Google DeepMind</h2>
+      <p>Mountain View • Gemini Family + NotebookLM + AlphaCode + Imagen + Veo</p>
+    </div>
+  </div>
+  <div class="company-body">
+
+    <div class="section-title">📦 Models & Agents</div>
+    <div class="models-grid">
+
+      <div class="model-card">
+        <div class="model-name">Gemini 3.1 Pro <span class="model-type model-type-reasoning">Top Reasoning</span></div>
+        <div class="model-desc">Best price-to-performance. ARC-AGI-2: 77.1%. Doubles reasoning vs Gemini 3 Pro.</div>
+        <ul class="abilities-list">
+          <li>ARC-AGI-2 score: 77.1%</li>
+          <li>2x reasoning improvement</li>
+          <li>$2/$12 per million tokens</li>
+          <li>1M+ token context window</li>
+          <li>Full multimodal: text, image, audio, video</li>
+          <li>Entire code repository processing</li>
+          <li>Scientific & academic research</li>
+          <li>Real-time Google Search integration</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">Gemini 3.1 Ultra <span class="model-type model-type-multimodal">Multimodal</span></div>
+        <div class="model-desc">Native multimodal reasoning — text, image, audio, video natively understood.</div>
+        <ul class="abilities-list">
+          <li>Native video understanding</li>
+          <li>Native audio processing</li>
+          <li>Image generation & analysis</li>
+          <li>Document understanding (PDF, Slides)</li>
+          <li>Code execution in-context</li>
+          <li>Function calling & tool use</li>
+          <li>Google Workspace integration</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">Gemini 3.1 Flash-Lite <span class="model-type model-type-generative">Fast & Cheap</span></div>
+        <div class="model-desc">2.5× faster, 45% faster output. Only $0.25/million tokens.</div>
+        <ul class="abilities-list">
+          <li>2.5× faster than Flash</li>
+          <li>45% faster output generation</li>
+          <li>Only $0.25/million tokens</li>
+          <li>Mobile-optimized inference</li>
+          <li>Real-time applications</li>
+          <li>High-volume API calls</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">Gemini Nano <span class="model-type model-type-agentic">On-Device</span></div>
+        <div class="model-desc">On-device AI for smartphones & IoT. No internet required.</div>
+        <ul class="abilities-list">
+          <li>Fully on-device (no cloud)</li>
+          <li>Pixel & Android integration</li>
+          <li>Real-time text summarization</li>
+          <li>Smart Reply suggestions</li>
+          <li>Audio classification</li>
+          <li>Privacy-first processing</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">Veo 3 <span class="model-type model-type-generative">Video Gen</span></div>
+        <div class="model-desc">Google's flagship video generation model. Physics simulation + native audio.</div>
+        <ul class="abilities-list">
+          <li>Physics-accurate video generation</li>
+          <li>Native audio generation in video</li>
+          <li>Text-to-video (up to 2 min)</li>
+          <li>Image-to-video transformation</li>
+          <li>Style & motion control</li>
+          <li>Cinematic quality output</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">NotebookLM Plus <span class="model-type model-type-agentic">Research Agent</span></div>
+        <div class="model-desc">AI-powered research notebook. Reads your docs, generates podcasts & summaries.</div>
+        <ul class="abilities-list">
+          <li>Multi-document understanding</li>
+          <li>Auto podcast generation (Audio)</li>
+          <li>Source-grounded Q&A</li>
+          <li>Study guide creation</li>
+          <li>Timeline & FAQ generation</li>
+          <li>Collaborative sharing</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="section-title">📊 Key Stats</div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-val">77.1%</div><div class="stat-lbl">ARC-AGI-2 Score</div></div>
+      <div class="stat-box"><div class="stat-val">$0.25</div><div class="stat-lbl">Flash-Lite / 1M tokens</div></div>
+      <div class="stat-box"><div class="stat-val">2.5×</div><div class="stat-lbl">Flash Speed Boost</div></div>
+      <div class="stat-box"><div class="stat-val">1M+</div><div class="stat-lbl">Context Window</div></div>
+      <div class="stat-box"><div class="stat-val">#1</div><div class="stat-lbl">Reasoning Benchmark</div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===========================
+     3. ANTHROPIC (CLAUDE)
+     =========================== -->
+<div class="company-section anthropic" id="anthropic">
+  <div class="company-header">
+    <div class="company-logo">🟣</div>
+    <div class="company-info">
+      <h2>Anthropic — Claude</h2>
+      <p>San Francisco • Claude 4.6 Family • Safety-first AI • $19B Revenue</p>
+    </div>
+  </div>
+  <div class="company-body">
+
+    <div class="section-title">📦 Models & Agents</div>
+    <div class="models-grid">
+
+      <div class="model-card">
+        <div class="model-name">Claude Opus 4.6 <span class="model-type model-type-agentic">Flagship</span></div>
+        <div class="model-desc">Top frontier model. 1M context (beta). 128K output. Agent Teams. SWE-Bench: 80.8%!</div>
+        <ul class="abilities-list">
+          <li>1M token context window (beta)</li>
+          <li>128K token output — longest ever</li>
+          <li>SWE-Bench Verified: 80.8% (world #1)</li>
+          <li>Agent Teams — multi-agent collaboration</li>
+          <li>Adaptive thinking & effort controls</li>
+          <li>Hours-long autonomous task execution</li>
+          <li>Complex long-form document writing</li>
+          <li>Advanced coding & debugging</li>
+          <li>Scientific reasoning & analysis</li>
+          <li>Multilingual (40+ languages)</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">Claude Sonnet 4.6 <span class="model-type model-type-generative">Best Value</span></div>
+        <div class="model-desc">Near-Opus performance at Sonnet price. GDPval-AA Elo: 1633 — leads the ENTIRE field!</div>
+        <ul class="abilities-list">
+          <li>GDPval-AA Elo: 1633 (field leader)</li>
+          <li>70% users prefer it over Sonnet 4.5</li>
+          <li>1M token context (beta)</li>
+          <li>Real-world office work excellence</li>
+          <li>Natural prose writing (best in class)</li>
+          <li>Code generation & review</li>
+          <li>Data analysis & visualization</li>
+          <li>Customer service automation</li>
+          <li>API & tool use integration</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">Claude Haiku 4.5 <span class="model-type model-type-generative">Fast</span></div>
+        <div class="model-desc">Fastest & most affordable Claude. Perfect for high-volume, real-time applications.</div>
+        <ul class="abilities-list">
+          <li>Fastest response in Claude family</li>
+          <li>Lowest cost tier</li>
+          <li>Real-time chat applications</li>
+          <li>Quick summarization</li>
+          <li>Simple task automation</li>
+          <li>Mobile-friendly integration</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">Claude Code <span class="model-type model-type-coding">Dev Agent</span></div>
+        <div class="model-desc">Command-line AI coding agent. Powers Cursor & Windsurf. #1 in developer ecosystem.</div>
+        <ul class="abilities-list">
+          <li>Multi-agent collaboration</li>
+          <li>Automatic memory recording</li>
+          <li>Context compaction for long sessions</li>
+          <li>Browser compatibility checks</li>
+          <li>Full codebase understanding</li>
+          <li>Terminal command execution</li>
+          <li>Git integration & PR creation</li>
+          <li>Powers Cursor + Windsurf IDEs</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="section-title">🛡️ Claude Unique Abilities (Constitutional AI)</div>
+    <div class="models-grid">
+      <div class="model-card">
+        <div class="model-name">🛡️ Safety & Alignment</div>
+        <ul class="abilities-list">
+          <li>Constitutional AI training</li>
+          <li>Harmlessness & Honesty principles</li>
+          <li>Refuses harmful requests</li>
+          <li>Transparent about limitations</li>
+          <li>RLHF-based alignment</li>
+        </ul>
+      </div>
+      <div class="model-card">
+        <div class="model-name">🧠 Cognitive Abilities</div>
+        <ul class="abilities-list">
+          <li>Step-by-step reasoning</li>
+          <li>Multi-hop inference</li>
+          <li>Nuanced context understanding</li>
+          <li>Contradiction detection</li>
+          <li>Self-correction capability</li>
+        </ul>
+      </div>
+      <div class="model-card">
+        <div class="model-name">📝 Writing Excellence</div>
+        <ul class="abilities-list">
+          <li>Best natural prose in industry</li>
+          <li>128K token single-pass output</li>
+          <li>Books, essays, reports, scripts</li>
+          <li>Technical documentation</li>
+          <li>Creative storytelling</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-title">📊 Key Stats</div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-val">80.8%</div><div class="stat-lbl">SWE-Bench (Opus)</div></div>
+      <div class="stat-box"><div class="stat-val">1,633</div><div class="stat-lbl">GDPval-AA Elo (Sonnet)</div></div>
+      <div class="stat-box"><div class="stat-val">128K</div><div class="stat-lbl">Max Output Tokens</div></div>
+      <div class="stat-box"><div class="stat-val">$19B</div><div class="stat-lbl">Annual Revenue</div></div>
+      <div class="stat-box"><div class="stat-val">#1</div><div class="stat-lbl">Dev Tooling Ecosystem</div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===========================
+     4. META AI
+     =========================== -->
+<div class="company-section meta" id="meta">
+  <div class="company-header">
+    <div class="company-logo">🔵</div>
+    <div class="company-info">
+      <h2>Meta AI</h2>
+      <p>Menlo Park • Llama 4 • Open Source Leader • Integrated in WhatsApp, Instagram, Facebook</p>
+    </div>
+  </div>
+  <div class="company-body">
+
+    <div class="models-grid">
+
+      <div class="model-card">
+        <div class="model-name">Llama 4 Scout <span class="model-type model-type-multimodal">Open Source</span></div>
+        <div class="model-desc">10M token context! Industry-leading open-source context window. MoE architecture.</div>
+        <ul class="abilities-list">
+          <li>10 Million token context (world record)</li>
+          <li>Mixture-of-Experts architecture</li>
+          <li>Fully open-source (MIT)</li>
+          <li>Self-hostable on own servers</li>
+          <li>Multimodal: text + images</li>
+          <li>Enterprise deployment ready</li>
+          <li>Fine-tuning supported</li>
+          <li>Multiple hardware backends</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">Llama 4 Maverick <span class="model-type model-type-generative">Performance</span></div>
+        <div class="model-desc">High-performance variant. Beats many closed models on benchmarks. Free to use.</div>
+        <ul class="abilities-list">
+          <li>Frontier-level performance</li>
+          <li>Image understanding</li>
+          <li>Code generation</li>
+          <li>Reasoning & analysis</li>
+          <li>Zero cost (open source)</li>
+          <li>Commercial use allowed</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">Meta AI Assistant <span class="model-type model-type-agentic">Consumer Agent</span></div>
+        <div class="model-desc">Integrated into WhatsApp, Instagram, Facebook, Messenger. 3B+ users reach.</div>
+        <ul class="abilities-list">
+          <li>WhatsApp AI integration</li>
+          <li>Instagram AI features</li>
+          <li>Real-time web search</li>
+          <li>Image generation (Imagine)</li>
+          <li>Translation services</li>
+          <li>Voice conversations</li>
+          <li>3 Billion+ user reach</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">Movie Gen / Emu Video <span class="model-type model-type-generative">Media Gen</span></div>
+        <div class="model-desc">AI video + audio generation for creators. Professional-grade media synthesis.</div>
+        <ul class="abilities-list">
+          <li>Text-to-video generation</li>
+          <li>Personalized video with your face</li>
+          <li>Background audio generation</li>
+          <li>Video editing via text prompts</li>
+          <li>High-res image generation</li>
+          <li>Creator tools integration</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="section-title">📊 Key Stats</div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-val">10M</div><div class="stat-lbl">Llama 4 Context Tokens</div></div>
+      <div class="stat-box"><div class="stat-val">Free</div><div class="stat-lbl">Open Source Models</div></div>
+      <div class="stat-box"><div class="stat-val">3B+</div><div class="stat-lbl">User Reach via Apps</div></div>
+      <div class="stat-box"><div class="stat-val">MIT</div><div class="stat-lbl">License (Commercial OK)</div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===========================
+     5. xAI — GROK
+     =========================== -->
+<div class="company-section xai" id="xai">
+  <div class="company-header">
+    <div class="company-logo">⚫</div>
+    <div class="company-info">
+      <h2>xAI — Grok (Elon Musk)</h2>
+      <p>Austin TX • Grok 4 Series • Multi-Agent Architecture • X/Twitter Integration</p>
+    </div>
+  </div>
+  <div class="company-body">
+
+    <div class="models-grid">
+
+      <div class="model-card">
+        <div class="model-name">Grok 4 <span class="model-type model-type-reasoning">Best Coder</span></div>
+        <div class="model-desc">SWE-Bench: 75% — World's #1 raw coding benchmark score. X/Twitter live data.</div>
+        <ul class="abilities-list">
+          <li>SWE-Bench: 75% (world leader)</li>
+          <li>Real-time X/Twitter data access</li>
+          <li>Live internet browsing</li>
+          <li>Advanced coding & debugging</li>
+          <li>Image understanding</li>
+          <li>Math & scientific reasoning</li>
+          <li>Current events & news</li>
+          <li>API access available</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">Grok 4.20 <span class="model-type model-type-agentic">Multi-Agent</span></div>
+        <div class="model-desc">4 AI agents running IN PARALLEL — genuinely new architecture. Q2 2026 full release.</div>
+        <ul class="abilities-list">
+          <li>4 parallel AI agents simultaneously</li>
+          <li>Grok: Overall coordinator</li>
+          <li>Harper: Fact-checking agent</li>
+          <li>Benjamin: Logic & coding agent</li>
+          <li>Lucas: Creative reasoning agent</li>
+          <li>Agents debate & cross-check</li>
+          <li>Superior accuracy via consensus</li>
+          <li>Q2 2026 — full API coming</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">Aurora <span class="model-type model-type-generative">Image Gen</span></div>
+        <div class="model-desc">xAI's native image generation — photorealistic, integrated in X/Grok.</div>
+        <ul class="abilities-list">
+          <li>Photorealistic image creation</li>
+          <li>No heavy censorship</li>
+          <li>Fast generation speed</li>
+          <li>X Platform integration</li>
+          <li>Free tier available</li>
+          <li>Style control</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="section-title">📊 Key Stats</div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-val">75%</div><div class="stat-lbl">SWE-Bench (World #1)</div></div>
+      <div class="stat-box"><div class="stat-val">4</div><div class="stat-lbl">Parallel Agents (4.20)</div></div>
+      <div class="stat-box"><div class="stat-val">Live</div><div class="stat-lbl">X/Twitter Data Feed</div></div>
+      <div class="stat-box"><div class="stat-val">Q2</div><div class="stat-lbl">Full API Launch 2026</div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===========================
+     6. MICROSOFT
+     =========================== -->
+<div class="company-section microsoft" id="microsoft">
+  <div class="company-header">
+    <div class="company-logo">🔵</div>
+    <div class="company-info">
+      <h2>Microsoft — Copilot & Azure AI</h2>
+      <p>Redmond • Copilot 365 • Azure OpenAI • Phi-4 • Bing AI • GitHub Copilot</p>
+    </div>
+  </div>
+  <div class="company-body">
+
+    <div class="models-grid">
+
+      <div class="model-card">
+        <div class="model-name">Microsoft Copilot 365 <span class="model-type model-type-agentic">Office Agent</span></div>
+        <div class="model-desc">AI embedded in Word, Excel, PowerPoint, Teams, Outlook. Full productivity suite.</div>
+        <ul class="abilities-list">
+          <li>Word: Auto-draft & rewrite documents</li>
+          <li>Excel: Formula generation & data analysis</li>
+          <li>PowerPoint: Slide deck from prompt</li>
+          <li>Teams: Meeting summaries & transcripts</li>
+          <li>Outlook: Email drafting & scheduling</li>
+          <li>OneDrive: Smart file search</li>
+          <li>Copilot Pages: Collaborative AI doc</li>
+          <li>Enterprise security & compliance</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">GitHub Copilot X <span class="model-type model-type-coding">Dev Agent</span></div>
+        <div class="model-desc">AI pair programmer inside VS Code, JetBrains, Neovim. 85% devs use AI tools.</div>
+        <ul class="abilities-list">
+          <li>Inline code completion</li>
+          <li>Chat-based code explanation</li>
+          <li>PR summarization & review</li>
+          <li>Test generation</li>
+          <li>Security vulnerability detection</li>
+          <li>Multi-file context awareness</li>
+          <li>CLI & terminal support</li>
+          <li>GitHub Actions integration</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">Phi-4 Small <span class="model-type model-type-generative">Edge Model</span></div>
+        <div class="model-desc">Microsoft's small but mighty model. Runs on laptops & edge devices efficiently.</div>
+        <ul class="abilities-list">
+          <li>3.8B parameters — tiny but smart</li>
+          <li>Runs locally on CPU/GPU</li>
+          <li>STEM & reasoning excellence</li>
+          <li>Coding ability above its size</li>
+          <li>Azure AI Foundry integration</li>
+          <li>Private enterprise deployment</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">Azure AI Foundry <span class="model-type model-type-agentic">Platform</span></div>
+        <div class="model-desc">Enterprise AI deployment platform. Build, deploy, monitor AI agents at scale.</div>
+        <ul class="abilities-list">
+          <li>Multi-model marketplace (GPT, Claude, Llama)</li>
+          <li>RAG pipeline builder</li>
+          <li>Fine-tuning studio</li>
+          <li>AI agent orchestration</li>
+          <li>Responsible AI tools</li>
+          <li>SOC2 / HIPAA compliant</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="section-title">📊 Key Stats</div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-val">85%</div><div class="stat-lbl">Devs Using AI Tools</div></div>
+      <div class="stat-box"><div class="stat-val">365</div><div class="stat-lbl">Office Apps Covered</div></div>
+      <div class="stat-box"><div class="stat-val">3.8B</div><div class="stat-lbl">Phi-4 Parameters</div></div>
+      <div class="stat-box"><div class="stat-val">$13B</div><div class="stat-lbl">OpenAI Investment</div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===========================
+     7. ALIBABA — QWEN
+     =========================== -->
+<div class="company-section alibaba" id="alibaba">
+  <div class="company-header">
+    <div class="company-logo">🟠</div>
+    <div class="company-info">
+      <h2>Alibaba — Qwen (China)</h2>
+      <p>Hangzhou • Qwen 3.5 Series • Open Source Champion • Huawei Ascend powered</p>
+    </div>
+  </div>
+  <div class="company-body">
+
+    <div class="models-grid">
+
+      <div class="model-card">
+        <div class="model-name">Qwen 3.5 (9B) <span class="model-type model-type-reasoning">Open Source</span></div>
+        <div class="model-desc">GPQA Diamond: 81.7% — beats OpenAI's 120B model! Runs on normal laptops.</div>
+        <ul class="abilities-list">
+          <li>GPQA Diamond: 81.7% (beats GPT-OSS-120B!)</li>
+          <li>9B parameters — laptop-friendly</li>
+          <li>Runs on consumer hardware</li>
+          <li>MIT License — fully open</li>
+          <li>Huawei Ascend trained (no NVIDIA)</li>
+          <li>Multi-language excellence</li>
+          <li>Chinese + English + 20+ languages</li>
+          <li>vLLM / SGLang compatible</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">Qwen 3.5 Small (0.8B) <span class="model-type model-type-generative">Mobile AI</span></div>
+        <div class="model-desc">Tiny model — runs on mobile phones! AI democratization at its finest.</div>
+        <ul class="abilities-list">
+          <li>0.8B parameters — phone-ready</li>
+          <li>Real-time on-device inference</li>
+          <li>IoT & edge deployment</li>
+          <li>Zero cloud dependency option</li>
+          <li>Fast & energy-efficient</li>
+          <li>Embedded systems compatible</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">GLM-5 <span class="model-type model-type-agentic">Frontier</span></div>
+        <div class="model-desc">744B MoE, 40B active/token. Full audio+video+native doc generation (.docx, .pdf, .xlsx).</div>
+        <ul class="abilities-list">
+          <li>744B total / 40B active parameters</li>
+          <li>$1.00/$3.20 pricing — ultra affordable</li>
+          <li>Full audio input processing</li>
+          <li>Video understanding</li>
+          <li>Native .docx/.pdf/.xlsx generation</li>
+          <li>Agent Mode with tool use</li>
+          <li>Self-hosting on Huawei Ascend</li>
+          <li>MIT License</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="section-title">📊 Key Stats</div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-val">81.7%</div><div class="stat-lbl">GPQA Diamond (9B!)</div></div>
+      <div class="stat-box"><div class="stat-val">$1.00</div><div class="stat-lbl">GLM-5 per 1M tokens</div></div>
+      <div class="stat-box"><div class="stat-val">0.8B</div><div class="stat-lbl">Min Model Size</div></div>
+      <div class="stat-box"><div class="stat-val">Free</div><div class="stat-lbl">Open Source</div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===========================
+     8. NVIDIA
+     =========================== -->
+<div class="company-section nvidia" id="nvidia">
+  <div class="company-header">
+    <div class="company-logo">🟢</div>
+    <div class="company-info">
+      <h2>NVIDIA</h2>
+      <p>Santa Clara • Nemotron Series • CUDA AI • World's AI Chip Maker • $3T+ Market Cap</p>
+    </div>
+  </div>
+  <div class="company-body">
+
+    <div class="models-grid">
+
+      <div class="model-card">
+        <div class="model-name">Nemotron 3 Super (120B) <span class="model-type model-type-coding">Open Weight</span></div>
+        <div class="model-desc">SWE-Bench: 60.47% — highest open-weight score. 2.2× throughput vs GPT-OSS.</div>
+        <ul class="abilities-list">
+          <li>SWE-Bench Verified: 60.47% (open-weight #1)</li>
+          <li>2.2× higher throughput vs GPT-OSS</li>
+          <li>Hybrid MoE architecture</li>
+          <li>120B parameters</li>
+          <li>CUDA optimized inference</li>
+          <li>Enterprise deployment</li>
+          <li>NVIDIA NIM microservices</li>
+          <li>Commercial license available</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">NVIDIA NIM Platform <span class="model-type model-type-agentic">Deployment</span></div>
+        <div class="model-desc">Deploy any AI model instantly via microservices. GPU-optimized inference at scale.</div>
+        <ul class="abilities-list">
+          <li>One-click model deployment</li>
+          <li>GPU-optimized containers</li>
+          <li>Multi-cloud support (AWS/GCP/Azure)</li>
+          <li>Low-latency inference</li>
+          <li>Auto-scaling</li>
+          <li>Enterprise SLA</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">NVIDIA ACE (Game AI) <span class="model-type model-type-agentic">Game Agents</span></div>
+        <div class="model-desc">AI-powered NPC characters in video games. Real-time speech, face, behavior generation.</div>
+        <ul class="abilities-list">
+          <li>Real-time NPC conversation</li>
+          <li>Facial animation generation</li>
+          <li>Adaptive game behavior</li>
+          <li>Voice synthesis in-game</li>
+          <li>Unreal Engine integration</li>
+          <li>RTX GPU optimized</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="section-title">📊 Key Stats</div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-val">60.47%</div><div class="stat-lbl">SWE-Bench (Open #1)</div></div>
+      <div class="stat-box"><div class="stat-val">2.2×</div><div class="stat-lbl">Throughput vs GPT-OSS</div></div>
+      <div class="stat-box"><div class="stat-val">$3T+</div><div class="stat-lbl">Market Cap</div></div>
+      <div class="stat-box"><div class="stat-val">80%+</div><div class="stat-lbl">AI Chip Market Share</div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===========================
+     9. SAMSUNG
+     =========================== -->
+<div class="company-section samsung" id="samsung">
+  <div class="company-header">
+    <div class="company-logo">🔵</div>
+    <div class="company-info">
+      <h2>Samsung — Galaxy AI</h2>
+      <p>Seoul • Galaxy S26 • One UI 8.5 • Bespoke AI • CognitiV Network AI</p>
+    </div>
+  </div>
+  <div class="company-body">
+
+    <div class="models-grid">
+
+      <div class="model-card">
+        <div class="model-name">Galaxy AI (S26) <span class="model-type model-type-agentic">Phone Agent</span></div>
+        <div class="model-desc">3rd Gen AI phone. Agentic Companion — anticipates your needs & acts for you.</div>
+        <ul class="abilities-list">
+          <li>Agentic Companion — proactive AI</li>
+          <li>Industry-first Privacy Display</li>
+          <li>Snapdragon 8 Elite Gen 5 NPU</li>
+          <li>On-device AI (no cloud needed)</li>
+          <li>Real-Time Live Translation (offline)</li>
+          <li>Circle to Search (AI visual search)</li>
+          <li>Transcript Assist (calls)</li>
+          <li>Note Assist (auto-summarize)</li>
+          <li>Chat Assist (tone correction)</li>
+          <li>Generative Edit (photo AI)</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">One UI 8.5 Features <span class="model-type model-type-generative">OS AI</span></div>
+        <div class="model-desc">AI woven into Android OS. Every app smarter with Galaxy AI features.</div>
+        <ul class="abilities-list">
+          <li>AI-powered app suggestions</li>
+          <li>Smart widgets & routines</li>
+          <li>Bixby 4 — conversational AI</li>
+          <li>Photo Remaster (AI enhance)</li>
+          <li>Instant Slow-Mo (AI video)</li>
+          <li>Sketch to Image (generative)</li>
+          <li>Live Translate (40+ languages)</li>
+          <li>Interpreter mode (real-time)</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">CognitiV NOS <span class="model-type model-type-agentic">Network Agent</span></div>
+        <div class="model-desc">Multi-agent AI for autonomous telecom networks. Target: fully autonomous by 2027.</div>
+        <ul class="abilities-list">
+          <li>Autonomous network management</li>
+          <li>Agent Fabric — multi-agent system</li>
+          <li>Self-healing network faults</li>
+          <li>Traffic optimization AI</li>
+          <li>Predictive maintenance</li>
+          <li>5G/6G network automation</li>
+          <li>Operator dashboard with AI insights</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">Bespoke AI Home <span class="model-type model-type-agentic">Smart Home</span></div>
+        <div class="model-desc">AI in refrigerators, washing machines, TVs. Google Gemini integrated appliances.</div>
+        <ul class="abilities-list">
+          <li>AI Vision in Wine Cellar (Gemini)</li>
+          <li>Food recognition in fridge</li>
+          <li>Recipe suggestions from ingredients</li>
+          <li>SmartThings AI automation</li>
+          <li>Energy optimization AI</li>
+          <li>Voice-controlled appliances</li>
+          <li>Cross-device AI routines</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="section-title">📊 Key Stats</div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-val">Gen 3</div><div class="stat-lbl">Galaxy AI Phone</div></div>
+      <div class="stat-box"><div class="stat-val">2027</div><div class="stat-lbl">Autonomous Network Target</div></div>
+      <div class="stat-box"><div class="stat-val">₩1000T</div><div class="stat-lbl">Market Cap Crossed</div></div>
+      <div class="stat-box"><div class="stat-val">40+</div><div class="stat-lbl">Live Translate Languages</div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===========================
+     10. APPLE
+     =========================== -->
+<div class="company-section apple" id="apple">
+  <div class="company-header">
+    <div class="company-logo">⚫</div>
+    <div class="company-info">
+      <h2>Apple Intelligence</h2>
+      <p>Cupertino • Siri Reimagined • Private Cloud Compute • Gemini Partnership</p>
+    </div>
+  </div>
+  <div class="company-body">
+
+    <div class="models-grid">
+
+      <div class="model-card">
+        <div class="model-name">Apple Intelligence (Siri 2.0) <span class="model-type model-type-agentic">OS Agent</span></div>
+        <div class="model-desc">Completely reimagined Siri. On-screen awareness + cross-app AI. Ultra-private.</div>
+        <ul class="abilities-list">
+          <li>On-screen awareness (understands what you see)</li>
+          <li>Cross-app action execution</li>
+          <li>Google Gemini 1.2T param model (private)</li>
+          <li>Apple Private Cloud Compute</li>
+          <li>Zero data sent to third parties</li>
+          <li>Writing Tools (iOS/macOS)</li>
+          <li>Smart Reply (Mail, Messages)</li>
+          <li>Photo Cleanup (AI eraser)</li>
+          <li>Genmoji (custom emoji AI)</li>
+          <li>Image Playground (art generation)</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">On-Device AI Models <span class="model-type model-type-generative">Privacy First</span></div>
+        <div class="model-desc">Apple Neural Engine powers AI locally on iPhone, iPad, Mac. No cloud = no privacy risk.</div>
+        <ul class="abilities-list">
+          <li>Apple Neural Engine (on-chip)</li>
+          <li>iPhone 16 Pro — most capable</li>
+          <li>M4 chip AI acceleration</li>
+          <li>Face ID neural processing</li>
+          <li>Live Captions (real-time)</li>
+          <li>Personal Voice (AI voice clone)</li>
+          <li>Eye Tracking AI (accessibility)</li>
+        </ul>
+      </div>
+
+      <div class="model-card">
+        <div class="model-name">Private Cloud Compute <span class="model-type model-type-agentic">Security</span></div>
+        <div class="model-desc">World's most secure AI cloud. Apple can't even read your data — verified cryptographically.</div>
+        <ul class="abilities-list">
+          <li>End-to-end encryption</li>
+          <li>Apple cannot access your requests</li>
+          <li>Cryptographic verification</li>
+          <li>No data retention policy</li>
+          <li>Independent security audit</li>
+          <li>Gemini runs within Apple's privacy layer</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="section-title">📊 Key Stats</div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-val">1.2T</div><div class="stat-lbl">Gemini Params (Private)</div></div>
+      <div class="stat-box"><div class="stat-val">0</div><div class="stat-lbl">Data Sent to Apple</div></div>
+      <div class="stat-box"><div class="stat-val">M4</div><div class="stat-lbl">AI Chip Generation</div></div>
+      <div class="stat-box"><div class="stat-val">#1</div><div class="stat-lbl">Privacy-First AI</div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===========================
+     MASTER COMPARISON TABLE
+     =========================== -->
+<div class="master-section" id="master">
+  <h2>📊 Master Comparison Table — Tamam Companies</h2>
+  <div class="big-table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Company</th>
+          <th>Top Model</th>
+          <th>Context</th>
+          <th>Generative</th>
+          <th>Agentic</th>
+          <th>Multimodal</th>
+          <th>Coding</th>
+          <th>Voice/Audio</th>
+          <th>Video Gen</th>
+          <th>Image Gen</th>
+          <th>Open Source</th>
+          <th>On-Device</th>
+          <th>Privacy</th>
+          <th>Best For</th>
+          <th>Price/1M tokens</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>🟢 OpenAI</strong></td>
+          <td>GPT-5.4</td>
+          <td>1.05M</td>
+          <td class="check">✅</td>
+          <td class="check">✅</td>
+          <td class="check">✅</td>
+          <td class="check">✅ 74.9%</td>
+          <td class="check">✅ Whisper</td>
+          <td class="partial">⚠️ Sora (paused)</td>
+          <td class="check">✅ DALL-E 4</td>
+          <td class="cross">❌</td>
+          <td class="cross">❌</td>
+          <td class="partial">⚠️ Medium</td>
+          <td>General Purpose, Long Content</td>
+          <td>$5/$25</td>
+        </tr>
+        <tr>
+          <td><strong>🔵 Google</strong></td>
+          <td>Gemini 3.1 Pro</td>
+          <td>1M+</td>
+          <td class="check">✅</td>
+          <td class="check">✅</td>
+          <td class="check">✅ Native</td>
+          <td class="check">✅</td>
+          <td class="check">✅</td>
+          <td class="check">✅ Veo 3</td>
+          <td class="check">✅ Imagen 4</td>
+          <td class="partial">⚠️ Partial</td>
+          <td class="check">✅ Nano</td>
+          <td class="partial">⚠️ Medium</td>
+          <td>Research, Reasoning, Multimodal</td>
+          <td>$2/$12</td>
+        </tr>
+        <tr>
+          <td><strong>🟣 Anthropic</strong></td>
+          <td>Claude Opus 4.6</td>
+          <td>1M (beta)</td>
+          <td class="check">✅</td>
+          <td class="check">✅ Best</td>
+          <td class="partial">⚠️ Text+Image</td>
+          <td class="check">✅ 80.8% #1</td>
+          <td class="cross">❌</td>
+          <td class="cross">❌</td>
+          <td class="cross">❌</td>
+          <td class="cross">❌</td>
+          <td class="cross">❌</td>
+          <td class="check">✅ High</td>
+          <td>Coding, Writing, Safety, Agents</td>
+          <td>$15/$75</td>
+        </tr>
+        <tr>
+          <td><strong>🔵 Meta</strong></td>
+          <td>Llama 4 Scout</td>
+          <td>10M (!)</td>
+          <td class="check">✅</td>
+          <td class="partial">⚠️</td>
+          <td class="check">✅</td>
+          <td class="check">✅</td>
+          <td class="cross">❌</td>
+          <td class="check">✅ Movie Gen</td>
+          <td class="check">✅ Emu</td>
+          <td class="check">✅ MIT</td>
+          <td class="check">✅</td>
+          <td class="partial">⚠️ Medium</td>
+          <td>Open Source, Social, Max Context</td>
+          <td>FREE</td>
+        </tr>
+        <tr>
+          <td><strong>⚫ xAI</strong></td>
+          <td>Grok 4</td>
+          <td>128K</td>
+          <td class="check">✅</td>
+          <td class="check">✅ 4 agents</td>
+          <td class="check">✅</td>
+          <td class="check">✅ 75% #1</td>
+          <td class="partial">⚠️</td>
+          <td class="cross">❌</td>
+          <td class="check">✅ Aurora</td>
+          <td class="cross">❌</td>
+          <td class="cross">❌</td>
+          <td class="partial">⚠️</td>
+          <td>Coding, Real-time News, X data</td>
+          <td>$5/$15</td>
+        </tr>
+        <tr>
+          <td><strong>🔵 Microsoft</strong></td>
+          <td>Copilot 365</td>
+          <td>GPT-based</td>
+          <td class="check">✅</td>
+          <td class="check">✅ Office</td>
+          <td class="check">✅</td>
+          <td class="check">✅ GitHub</td>
+          <td class="check">✅</td>
+          <td class="cross">❌</td>
+          <td class="partial">⚠️ Designer</td>
+          <td class="partial">⚠️ Phi-4</td>
+          <td class="partial">⚠️</td>
+          <td class="check">✅ Enterprise</td>
+          <td>Enterprise, Office, Dev Tools</td>
+          <td>$30/user/mo</td>
+        </tr>
+        <tr>
+          <td><strong>🟠 Alibaba</strong></td>
+          <td>GLM-5 / Qwen 3.5</td>
+          <td>128K</td>
+          <td class="check">✅</td>
+          <td class="check">✅ Agent Mode</td>
+          <td class="check">✅ Audio+Video</td>
+          <td class="check">✅</td>
+          <td class="check">✅</td>
+          <td class="partial">⚠️</td>
+          <td class="check">✅</td>
+          <td class="check">✅ MIT</td>
+          <td class="check">✅ 0.8B</td>
+          <td class="partial">⚠️</td>
+          <td>Budget, Open Source, Chinese</td>
+          <td>$1/$3.20</td>
+        </tr>
+        <tr>
+          <td><strong>🟢 NVIDIA</strong></td>
+          <td>Nemotron 3 Super</td>
+          <td>128K</td>
+          <td class="check">✅</td>
+          <td class="check">✅ NIM</td>
+          <td class="partial">⚠️</td>
+          <td class="check">✅ 60.47%</td>
+          <td class="cross">❌</td>
+          <td class="cross">❌</td>
+          <td class="cross">❌</td>
+          <td class="check">✅</td>
+          <td class="partial">⚠️</td>
+          <td class="partial">⚠️</td>
+          <td>Enterprise, GPU Deployment, Gaming</td>
+          <td>Self-hosted</td>
+        </tr>
+        <tr>
+          <td><strong>🔵 Samsung</strong></td>
+          <td>Galaxy AI (S26)</td>
+          <td>On-device</td>
+          <td class="check">✅</td>
+          <td class="check">✅ Phone</td>
+          <td class="check">✅</td>
+          <td class="partial">⚠️</td>
+          <td class="check">✅ Live Trans.</td>
+          <td class="partial">⚠️</td>
+          <td class="check">✅ Generative Edit</td>
+          <td class="cross">❌</td>
+          <td class="check">✅ Best</td>
+          <td class="check">✅ Privacy Display</td>
+          <td>Mobile AI, Smart Home, Telecom</td>
+          <td>Bundled with device</td>
+        </tr>
+        <tr>
+          <td><strong>⚫ Apple</strong></td>
+          <td>Apple Intelligence</td>
+          <td>On-device</td>
+          <td class="check">✅</td>
+          <td class="check">✅ Cross-app</td>
+          <td class="check">✅</td>
+          <td class="cross">❌</td>
+          <td class="check">✅ Live Captions</td>
+          <td class="cross">❌</td>
+          <td class="check">✅ Image Playground</td>
+          <td class="cross">❌</td>
+          <td class="check">✅ Best</td>
+          <td class="check">✅ #1 Privacy</td>
+          <td>Privacy, iOS Ecosystem, Personal AI</td>
+          <td>Bundled with device</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===========================
+     ALL AI ABILITIES
+     =========================== -->
+<div class="master-section" id="skills">
+  <h2>🧩 Tamam AI Abilities — Complete Skills Map</h2>
+  <div class="big-table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Ability / Skill</th>
+          <th>Description</th>
+          <th>Best Model</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>🧠 <strong>Reasoning</strong></td><td>Multi-step logical thinking, math, science, problem solving</td><td>Gemini 3.1 Pro (ARC-AGI: 77.1%)</td></tr>
+        <tr><td>2</td><td>💻 <strong>Code Generation</strong></td><td>Write, debug, refactor code in 40+ languages</td><td>Grok 4 / Claude Opus 4.6 (SWE: 80.8%)</td></tr>
+        <tr><td>3</td><td>✍️ <strong>Long-form Writing</strong></td><td>Books, essays, reports, scripts up to 128K tokens</td><td>Claude Opus 4.6 (128K output)</td></tr>
+        <tr><td>4</td><td>🎨 <strong>Image Generation</strong></td><td>Text-to-image, editing, inpainting, style transfer</td><td>DALL-E 4 / Imagen 4</td></tr>
+        <tr><td>5</td><td>🎬 <strong>Video Generation</strong></td><td>Text-to-video, physics simulation, audio sync</td><td>Google Veo 3</td></tr>
+        <tr><td>6</td><td>🔊 <strong>Voice & Audio</strong></td><td>Speech-to-text, TTS, real-time translation, voice cloning</td><td>OpenAI Whisper / ElevenLabs</td></tr>
+        <tr><td>7</td><td>🌐 <strong>Real-time Web Search</strong></td><td>Live internet browsing, news, fact-checking</td><td>Grok 4 (X/Twitter) / Perplexity</td></tr>
+        <tr><td>8</td><td>🤖 <strong>Agentic Automation</strong></td><td>Multi-step autonomous task execution without human help</td><td>Claude Opus 4.6 / Grok 4.20</td></tr>
+        <tr><td>9</td><td>👁️ <strong>Vision / Image Analysis</strong></td><td>Understand photos, charts, documents, screenshots</td><td>GPT-5.4 / Gemini 3.1 Ultra</td></tr>
+        <tr><td>10</td><td>📊 <strong>Data Analysis</strong></td><td>CSV, Excel analysis, charts, insights from numbers</td><td>GPT-5.4 Canvas / Gemini</td></tr>
+        <tr><td>11</td><td>🌍 <strong>Multi-Language</strong></td><td>100+ languages support, translation, Roman Urdu, Arabic</td><td>GPT-5.4 (100+ langs)</td></tr>
+        <tr><td>12</td><td>📚 <strong>RAG / Memory</strong></td><td>Retrieval-augmented generation from your own documents</td><td>Azure AI Foundry / NotebookLM</td></tr>
+        <tr><td>13</td><td>🔧 <strong>Function Calling / Tool Use</strong></td><td>AI calling APIs, databases, external tools autonomously</td><td>Claude / GPT-5.4</td></tr>
+        <tr><td>14</td><td>🏠 <strong>Smart Home Control</strong></td><td>IoT, appliances, automations via AI commands</td><td>Samsung Bespoke AI / Apple Home</td></tr>
+        <tr><td>15</td><td>🎮 <strong>Game AI / NPC</strong></td><td>Real-time AI characters, adaptive gameplay</td><td>NVIDIA ACE</td></tr>
+        <tr><td>16</td><td>🛡️ <strong>Privacy-First AI</strong></td><td>On-device processing, zero data retention</td><td>Apple Intelligence</td></tr>
+        <tr><td>17</td><td>🏥 <strong>Medical AI</strong></td><td>Diagnosis support, clinical notes, health analysis</td><td>Med-Gemini / GPT-4o (medical)</td></tr>
+        <tr><td>18</td><td>⚖️ <strong>Legal AI</strong></td><td>Contract analysis, legal research, document review</td><td>Harvey AI (Claude-powered)</td></tr>
+        <tr><td>19</td><td>📱 <strong>Mobile On-Device AI</strong></td><td>AI running locally on phone — no internet needed</td><td>Samsung Galaxy AI / Apple / Qwen 0.8B</td></tr>
+        <tr><td>20</td><td>🔄 <strong>Multi-Agent Orchestration</strong></td><td>Multiple AI agents working together on complex tasks</td><td>Grok 4.20 (4 agents) / Claude Agent Teams</td></tr>
+        <tr><td>21</td><td>🎓 <strong>Education & Tutoring</strong></td><td>Personalized learning, quiz generation, concept explanation</td><td>Khan Academy (GPT-powered) / Gemini</td></tr>
+        <tr><td>22</td><td>🎵 <strong>Music Generation</strong></td><td>AI-composed music, lyrics, audio production</td><td>Suno / Udio (specialized)</td></tr>
+        <tr><td>23</td><td>🔬 <strong>Scientific Research</strong></td><td>Paper analysis, hypothesis generation, experiment design</td><td>AlphaFold 3 / Gemini Research</td></tr>
+        <tr><td>24</td><td>📡 <strong>Network Automation</strong></td><td>Telecom AI, self-healing networks, 5G/6G management</td><td>Samsung CognitiV NOS</td></tr>
+        <tr><td>25</td><td>🌙 <strong>AI Safety & Alignment</strong></td><td>Ensuring AI is helpful, harmless, honest</td><td>Anthropic Claude (Constitutional AI)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</div><!-- end container -->
+
+<div class="footer">
+  <p>📚 AI Big Book 2026 — RANA Hamza ke liye tayyar kiya gaya 👑</p>
+  <p style="margin-top:8px; color:#334155;">Compiled: March 27, 2026 • Sources: LogRocket, Pluralsight, Design for Online, VERTU, Shakudo</p>
+</div>
+
+</body>
+</html>
